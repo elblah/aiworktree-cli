@@ -1,0 +1,38 @@
+#!/bin/bash
+
+if [ -z "$1" ]; then
+    echo "Usage: $0 aicoder-<provider>"
+    exit 1
+fi
+
+if [ ! -e .git ]; then
+    echo "No .git dir... abort"
+    exit 1
+fi
+
+if [[ "$@" =~ --res ]]; then
+    export WORKTREE="resume"
+else
+    read -e -i "feat_" -p "Worktree Name: "
+
+    if [[ -z "$REPLY" ]]; then
+        echo "No worktree name... abort..."
+        exit 1
+    fi
+
+    export WORKTREE="$REPLY"
+fi
+
+# Enable sandbox by default
+export SANDBOX=${SANDBOX:-1}
+
+# Disable sandbox fs by default
+export MINI_SANDBOX=${MINI_SANDBOX:-0}
+
+# Enable YOLO mode
+export YOLO_MODE=${YOLO_MODE:-1}
+
+# Enable huge max retries
+export MAX_RETRIES=${MAX_RETRIES:-0}
+
+eval "${*@Q}"

@@ -1,0 +1,12 @@
+#!/bin/bash
+
+export API_MODEL=yourmodelhere
+export API_BASE_URL=https://yourbaseopenaiurlhere/v1
+export API_KEY="your api key here"
+
+export YOLO_MODE=1
+export MAX_RETRIES=99999
+
+export CONTEXT_SIZE=200000
+
+exec aicoder-start
