@@ -8,7 +8,7 @@ Git worktree management tool for AI-assisted development workflows. Work on mult
 - `fzf` for interactive selection
 - `bwrap` (bubblewrap) for sandboxing
 - Bash
-- AI coder (separate installation - see configuration)
+- AI coder (separate installation - see configuration) - the aicoder used is available in https://github.com/elblah/v3 although it could work with any other AI agent with some changes
 
 ## Installation
 
